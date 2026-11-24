@@ -187,7 +187,8 @@ def check_rate_limit(request: Request):
 # ──────────────────────────────────────────────
 # DB 초기화
 # ──────────────────────────────────────────────
-DB_PATH = os.path.join(os.path.dirname(__file__), "portfolio.db")
+# 테스트는 DB_PATH 환경변수로 임시 DB 를 지정해 실제 방명록을 건드리지 않는다
+DB_PATH = os.getenv("DB_PATH") or os.path.join(os.path.dirname(__file__), "portfolio.db")
 
 def get_db():
     conn = sqlite3.connect(DB_PATH)
