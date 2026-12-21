@@ -2969,10 +2969,8 @@ html[lang="ja"] {
 .lg-mo .lg-flowbox svg.flow { max-height: 420px; width: auto; max-width: 100%; cursor: zoom-in; }
 .lg-mo .lg-flowbox.full svg.flow { max-height: none; width: 100%; max-width: 640px; cursor: zoom-out; }
 
-/* 마지막 달도 화면 맨 위로 올라올 수 있게 아래 여백을 둔다.
-   이게 없으면 페이지가 짧아 8·9월을 눌러도 7월 자리에서 멈춘다
-   (최대 스크롤 < 해당 섹션의 시작 위치). */
-#lg-months { padding-bottom: 55vh; }
+/* 아래에 코드 연습 목록이 이어지므로 마지막 달도 화면 위로 올라올 수 있다 (예전 55vh 여백은 빈칸으로만 보였다) */
+#lg-months { padding-bottom: 8px; }
 
 /* ==========================================================================
    프로젝트 개요 — 화면 캡처를 크게 세우고 그 자리에 그대로 둔다
@@ -3367,7 +3365,8 @@ p, li, dd, td, .tst, .pl-v { overflow-wrap: anywhere; }
 .lg-rb.plan span { font-size: 0.6rem; }
 .lg-mo-sec.lg-plan .lg-mn { color: #66768A; }
 /* 개요 — 공개 주소·저장소 주소 */
-.link-list { line-height: 2; word-break: break-all; }
+.link-list { line-height: 2; }
+.link-list a { word-break: normal; overflow-wrap: anywhere; }
 .link-list a { display: inline-block; padding: 4px 0; }
 .link-list .link-k { display: inline-block; min-width: 4.5em; font-size: 0.78rem; font-weight: 700; color: #5B6B7F; }
 .link-list a { color: var(--dark-color); font-weight: 600; text-underline-offset: 3px; }
@@ -3855,3 +3854,18 @@ details.lg-ai > .lg-ai-body { padding: 4px 14px 12px; border-top: 1px dashed #D4
   .pv .project-info-row:has(#project-reason-el) .info-label { align-self: flex-start; }
 }
 .link-list .link-v code { display: inline-block; white-space: nowrap; }
+
+/* 줄바꿈: 계정 안내는 아랫줄로, 좁은 화면에서는 겹친 상자를 풀어 글 폭을 넓힌다 */
+.link-list .link-v small { display: block; margin-left: 0; line-height: 1.6; }
+.difficulty-scroll-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+@media (max-width: 600px) {
+  .pv-body .project-info-row .info-value-box:has(.role-cards) { padding: 0; border: 0; background: none; }
+  .pv-body .project-info-row { align-items: stretch; }
+  .role-card, .info-value-box { padding: 11px 12px; }
+  .pv .project-info-box, .pv-body, .pv-title { padding-left: 10px; padding-right: 10px; }
+}
+/* 페이지 전체 사진: 아래로 더 볼 수 있다는 표시 */
+.project-media-viewport { position: relative; }
+.media-scroll-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 4px 12px; border-radius: 999px;
+  background: rgba(27, 42, 65, .82); color: #fff; font-size: .74rem; font-weight: 700; white-space: nowrap; pointer-events: none; }
+.media-scroll-hint[hidden] { display: none; }

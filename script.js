@@ -520,6 +520,12 @@ async function renderGuestbook() {
 }
 
 // 숫자 범위(40〜74歳)와 「お問い合わせ」가 줄 끝에서 갈라지지 않게 묶는다 (escapeHTML 뒤에 쓴다)
+// 제목 안의 괄호 묶음(영문 이름 등)과 그 뒤 조사는 중간에서 끊지 않는다
+function titleHtml(t, tail = '') {
+  const h = escapeHTML(t);
+  return /[)）]$/.test(h) ? h.replace(/[(（][^()（）]+[)）]$/, m => `<span class="nb">${m}${tail}</span>`) : h + tail;
+}
+
 function keepTogether(html) {
   return html.replace(/\d[\d,]*\s?[〜~]\s?\d[\d,]*(?:歳|代|세|대|件|건|名|명|回|회|秒|초|px|%)?|お問い合わせ/g, m => `<span class="nb">${m}</span>`);
 }
@@ -2139,11 +2145,11 @@ const projectDatabase = {
     ],
     // 사이트 자체의 완성 화면 (일본어 표시로 촬영)
     media: [
-      { type: "image", src: "./project_images/pf_01_home.png", cap: { ja: "ホーム", ko: "홈" } },
-      { type: "image", src: "./project_images/pf_02_about.webp", cap: { ja: "自己紹介", ko: "자기소개" } },
-      { type: "image", src: "./project_images/pf_03_log.png", cap: { ja: "日誌", ko: "일지" } },
-      { type: "image", src: "./project_images/pf_04_project.webp", cap: { ja: "プロジェクト", ko: "프로젝트" } },
-      { type: "image", src: "./project_images/pf_05_contact.webp", cap: { ja: "連絡先", ko: "연락처" } }
+      { type: "image", src: "./project_images/pf_full_01_home.webp", tall: true, cap: { ja: "ホーム", ko: "홈" } },
+      { type: "image", src: "./project_images/pf_full_02_about.webp", tall: true, cap: { ja: "自己紹介", ko: "자기소개" } },
+      { type: "image", src: "./project_images/pf_full_03_log.webp", tall: true, cap: { ja: "日誌", ko: "일지" } },
+      { type: "image", src: "./project_images/pf_full_04_project.webp", tall: true, cap: { ja: "プロジェクト", ko: "프로젝트" } },
+      { type: "image", src: "./project_images/pf_full_05_contact.webp", tall: true, cap: { ja: "連絡先", ko: "연락처" } }
     ],
     figmaUrl: "https://www.figma.com/board/6nRewCGbnkmsocJddJTvKI/%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C-%EC%82%AC%EC%9D%B4%ED%8A%B8-%EA%B5%AC%EC%83%81?node-id=0-1&t=CDyFAXigiv8xTaR3-1",
     ja: {
@@ -2222,11 +2228,10 @@ const projectDatabase = {
     },
     troubleshooting: "./troubleshooting.json",
     media: [
-      { type: "image", src: "./project_images/gakong_v3_01_top.webp", cap: { ja: "トップページ", ko: "첫 화면" } },
-      { type: "image", src: "./project_images/gakong_v3_03_book.webp", cap: { ja: "本の詳細 — 読書室が閉じるまでの残り日数も表示しています", ko: "도서 상세 — 독서방이 닫힐 때까지 남은 날도 보여 줍니다" } },
-      { type: "image", src: "./project_images/gakong_v3_04_room.webp", cap: { ja: "読書室 — 「@司会者」と呼ぶと AI が話に入ってきます", ko: "독서방 — 「@사회자」를 부르면 AI가 대화에 들어옵니다" } },
-      { type: "image", src: "./project_images/gakong_v3_05_shelf.webp", cap: { ja: "マイ本棚 — 気に入った本を、表紙のまま並べられます", ko: "내 서재 — 마음에 든 책을 표지 그대로 꽂아 둘 수 있습니다" } },
-      { type: "image", src: "./project_images/gakong_v3_02_top_full.webp", tall: true, cap: { ja: "トップページ（全体）", ko: "첫 화면 (전체)" } },
+      { type: "image", src: "./project_images/gakong_v3_02_top_full.webp", tall: true, cap: { ja: "トップページ", ko: "첫 화면" } },
+      { type: "image", src: "./project_images/gakong_v3_03_book.webp", tall: true, cap: { ja: "本の詳細 — 読書室が閉じるまでの残り日数も表示しています", ko: "도서 상세 — 독서방이 닫힐 때까지 남은 날도 보여 줍니다" } },
+      { type: "image", src: "./project_images/gakong_v3_04_room.webp", tall: true, cap: { ja: "読書室 — 「@司会者」と呼ぶと AI が話に入ってきます", ko: "독서방 — 「@사회자」를 부르면 AI가 대화에 들어옵니다" } },
+      { type: "image", src: "./project_images/gakong_v3_05_shelf.webp", tall: true, cap: { ja: "マイ本棚 — 気に入った本を、表紙のまま並べられます", ko: "내 서재 — 마음에 든 책을 표지 그대로 꽂아 둘 수 있습니다" } },
     ],
     // 화면 구상(5월 초안) — 노션 「페이지 구성」에서 가져옴. 완성 화면과 구조가 거의 같다
     docsWireframes: [
@@ -2298,11 +2303,10 @@ const projectDatabase = {
       reason: "読書会に興味はあっても、「最後まで読んでいないと話に入れない」と思うと、なかなか一歩が踏み出せません。それなら、まだ誰も読んだことのない本で語り合えばいいのでは？ そんな思いつきから始まりました。AI がタイトル・あらすじ・推薦文・表紙をつくり、その本で10日間だけの読書室が開きます。期間が終わると、会話は本と一緒にアーカイブに残ります。",
       role: "企画・画面・公開まで、一人で進めました。 作って終わりにせず、自分で使ってみては「ここ、分かりにくいな」と直していく。その時間が、いちばん楽しい部分です。<br><br>**① 企画・画面・公開** — 「どんな画面にするか」「どの順番で使ってもらうか」を考えて決めました。<br><br>**② 日本語と韓国語に対応** — 画面の文言300項目以上を2か国語で管理し、不自然な日本語も直しました。<br><br>**③ すぐ試せる入口** — 登録しなくても中を見られるよう、ログイン画面に体験ボタンを置きました。",
       tools: "Python, FastAPI, MySQL, JavaScript, Gemini API, AWS EC2",
-      troubleTitles: ["翻訳っぽい日本語になる", "AI の返事が遅く、画面がエラーになる", "表紙生成の待ち時間を短縮", "ログイン制限が悪用できる状態だった", "スマートフォンでレイアウトが崩れる"],
+      troubleTitles: ["翻訳っぽい日本語になる", "AI の返事が遅く、画面がエラーになる", "ログイン制限が悪用できる状態だった", "スマートフォンでレイアウトが崩れる"],
       troubles: [
         "韓国語から訳すのをやめ、本を作る時点で日本語版も一緒に生成するように変えました。",
         "人が待っている処理とそうでない処理を分け、待ち時間に上限を設けました。",
-        "AI による表紙の生成に最悪で数十秒かかり、「表紙を生成中…」の表示が長く続いていました。待ち時間の上限を短くし、候補3冊の表紙を同時につくるようにして、待ち時間をおよそ20秒以内に縮めました。",
         "ログイン失敗の回数をメールアドレス単位で数えていたため、他人のメールで5回失敗させるだけで、その人を15分間ログインできなくできる状態でした。会員登録とパスワード再設定には制限そのものがありませんでした。制限の仕組みを1か所にまとめ、ログインは IP（15分に10回）とアカウント（15分に20回）の2つの基準に分け、登録（1時間に5回）とパスワード再設定（1時間に3回）にも適用しました。",
         "5,000行を超える CSS にスマートフォン向けの指定が1つもなく、375px の画面では書籍カードの幅が78pxまで潰れ、メニューもヘッダーからはみ出していました。デスクトップの表示はそのままに、上書き専用のモバイル用 CSS を追加し、3段階の画面幅に合わせて調整しました。ホームや書籍詳細など11画面すべてで横スクロールが出ないことを確認しました。"
       ]
@@ -2314,11 +2318,10 @@ const projectDatabase = {
       reason: "독서회에 관심은 있어도 「끝까지 읽지 않으면 이야기에 낄 수 없다」고 생각하면 좀처럼 첫발을 떼기 어렵습니다. 그렇다면 아직 아무도 읽은 적 없는 책으로 이야기하면 되지 않을까? 그런 생각에서 시작했습니다. AI가 제목·줄거리·추천사·표지를 만들고, 그 책으로 딱 10일 동안만 독서방이 열립니다. 기간이 끝나면 대화는 책과 함께 아카이브에 남습니다.",
       role: "기획·화면·공개까지 혼자 진행했습니다. 만들고 끝내지 않고, 직접 써 보면서 「여기 좀 알기 어렵네」 하고 고쳐 나가는 시간이 가장 즐거운 부분입니다.<br><br>**① 기획·화면·공개** — 「어떤 화면으로 할지」 「어떤 순서로 쓰게 할지」를 생각해서 정했습니다.<br><br>**② 일본어와 한국어 지원** — 화면 문구 300개 이상을 두 언어로 관리하고, 어색한 일본어도 고쳤습니다.<br><br>**③ 바로 써 볼 수 있는 입구** — 가입하지 않아도 안을 볼 수 있도록 로그인 화면에 체험 버튼을 두었습니다.",
       tools: "Python, FastAPI, MySQL, JavaScript, Gemini API, AWS EC2",
-      troubleTitles: ["번역투 일본어가 됨", "AI 답이 늦어 화면이 오류가 남", "표지 생성 대기 시간 단축", "로그인 제한이 악용될 수 있는 상태", "스마트폰에서 레이아웃이 무너짐"],
+      troubleTitles: ["번역투 일본어가 됨", "AI 답이 늦어 화면이 오류가 남", "로그인 제한이 악용될 수 있는 상태", "스마트폰에서 레이아웃이 무너짐"],
       troubles: [
         "한국어에서 번역하는 것을 그만두고, 책을 만드는 시점에 일본어판도 함께 생성하도록 바꿨습니다.",
         "사람이 기다리는 처리와 그렇지 않은 처리를 나누고, 대기 시간에 상한을 두었습니다.",
-        "AI 표지 생성이 최악의 경우 수십 초까지 걸려 「표지 생성 중…」 표시가 오래 이어졌습니다. 대기 시간 상한을 줄이고 후보 3권의 표지를 동시에 만들도록 해, 대기 시간을 약 20초 이내로 줄였습니다.",
         "로그인 실패 횟수를 이메일 단위로 세고 있어서, 남의 이메일로 5번 실패시키기만 해도 그 사람을 15분간 로그인하지 못하게 만들 수 있었습니다. 회원가입과 비밀번호 재설정에는 제한 자체가 없었습니다. 제한 장치를 한 곳으로 모으고, 로그인은 IP(15분에 10회)와 계정(15분에 20회) 두 기준으로 나눴으며, 가입(1시간에 5회)과 비밀번호 재설정(1시간에 3회)에도 적용했습니다.",
         "5,000줄이 넘는 CSS에 스마트폰용 지정이 하나도 없어, 375px 화면에서는 책 카드 폭이 78px까지 찌그러지고 메뉴도 헤더 밖으로 삐져나왔습니다. 데스크톱 화면은 그대로 두고 덮어쓰기 전용 모바일 CSS를 추가해 화면 폭 3단계에 맞춰 조정했습니다. 홈·도서 상세 등 11개 화면 모두에서 가로 스크롤이 생기지 않는 것을 확인했습니다."
       ]
@@ -2608,11 +2611,10 @@ const projectDatabase = {
     ],
     liveUrl: "https://www.enterping.com/",
     media: [
-      { type: "image", src: "./project_images/typing_v3_01_top.webp", cap: { ja: "トップページ", ko: "첫 화면" } },
-      { type: "image", src: "./project_images/typing_v3_03_play.webp", cap: { ja: "タイピング — YouTube の動画を流しながら歌詞を打ちます", ko: "타이핑 — YouTube 영상을 틀어 놓고 가사를 칩니다" } },
-      { type: "image", src: "./project_images/typing_v3_04_quiz.webp", cap: { ja: "クイズ — 中央の「？」を押すと、曲が流れて始まります", ko: "퀴즈 — 가운데 「？」를 누르면 노래가 나오면서 시작됩니다" } },
-      { type: "image", src: "./project_images/typing_v3_05_list.webp", cap: { ja: "問題の一覧 — J-POP やアニメで絞り込めます", ko: "문제 목록 — J-POP·애니메이션으로 걸러 볼 수 있습니다" } },
-      { type: "image", src: "./project_images/typing_v3_02_top_full.webp", tall: true, cap: { ja: "トップページ（全体）", ko: "첫 화면 (전체)" } },
+      { type: "image", src: "./project_images/typing_full_01_top.webp", tall: true, cap: { ja: "トップページ", ko: "첫 화면" } },
+      { type: "image", src: "./project_images/typing_v3_03_play.webp", tall: true, cap: { ja: "タイピング — YouTube の動画を流しながら歌詞を打ちます", ko: "타이핑 — YouTube 영상을 틀어 놓고 가사를 칩니다" } },
+      { type: "image", src: "./project_images/typing_v3_04_quiz.webp", tall: true, cap: { ja: "クイズ — 中央の「？」を押すと、曲が流れて始まります", ko: "퀴즈 — 가운데 「？」를 누르면 노래가 나오면서 시작됩니다" } },
+      { type: "image", src: "./project_images/typing_full_04_list.webp", tall: true, cap: { ja: "問題の一覧 — J-POP やアニメで絞り込めます", ko: "문제 목록 — J-POP·애니메이션으로 걸러 볼 수 있습니다" } },
     ],
     githubUrl: "https://github.com/Si9r/enter-typing",
     demoVideoUrl: "https://www.youtube.com/watch?v=rmBvx0SeZWM",
@@ -2886,11 +2888,10 @@ const projectDatabase = {
     // 화면은 프로토타입 단계. 공개 가능한 캡처가 나오면 아래에 추가.
     //   { type: "image", src: "./project_images/hospital_xxx.png" }
     media: [
-      { type: "image", src: "./project_images/hosp_v3_01_top.webp", cap: { ja: "トップページ", ko: "첫 화면" } },
-      { type: "image", src: "./project_images/hosp_v3_05_steps.webp", cap: { ja: "予約の手続き — いまどの段階にいるかが分かるようにしています", ko: "예약 절차 — 지금 어느 단계인지 알 수 있게 했습니다" } },
-      { type: "image", src: "./project_images/hosp_v3_03_dashboard.webp", cap: { ja: "受付のダッシュボード — 今日確認が必要な予約がまとまっています", ko: "접수 대시보드 — 오늘 확인이 필요한 예약을 모아 보여 줍니다" } },
-      { type: "image", src: "./project_images/hosp_v3_04_stats.webp", cap: { ja: "申込統計 — わたしが担当した、申込数の集計画面です", ko: "신청 통계 — 제가 담당한 신청 수 집계 화면입니다" } },
-      { type: "image", src: "./project_images/hosp_v3_02_top_full.webp", tall: true, cap: { ja: "トップページ（全体）", ko: "첫 화면 (전체)" } },
+      { type: "image", src: "./project_images/hosp_full_01_top.webp", tall: true, cap: { ja: "トップページ", ko: "첫 화면" } },
+      { type: "image", src: "./project_images/hosp_full_02_steps.webp", tall: true, cap: { ja: "予約の手続き — いまどの段階にいるかが分かるようにしています", ko: "예약 절차 — 지금 어느 단계인지 알 수 있게 했습니다" } },
+      { type: "image", src: "./project_images/hosp_full_03_dashboard.webp", tall: true, cap: { ja: "受付のダッシュボード — 今日確認が必要な予約がまとまっています", ko: "접수 대시보드 — 오늘 확인이 필요한 예약을 모아 보여 줍니다" } },
+      { type: "image", src: "./project_images/hosp_v3_04_stats.webp", tall: true, cap: { ja: "申込統計 — わたしが担当した、申込数の集計画面です", ko: "신청 통계 — 제가 담당한 신청 수 집계 화면입니다" } },
     ],
     troubleshooting: "./hospital_devlog.json",
     // 실제 기업 안건이라 고객사명·제휴 병원 실명·지역·연락처를 모두 더미로 바꾼
@@ -2918,13 +2919,11 @@ const projectDatabase = {
       reason: "年間約2万人分の健診予約を郵便と手作業で受けている、日本の医療法人のためのシステムです。40〜74歳の受診者の方と、健診センターの受付の方が使います。年配の方が迷わず予約でき、受付の方が管理しやすいことを目指しました。",
       role: "3人チームで、事前調査・企画・試作と、利用者画面・管理画面を担当しました。<br><br>**① 事前調査** — 資料に書かれていなかった対象の施設を調べて特定し、日本の健診制度や似た予約サイトも調べました。<br><br>**② 企画と試作** — 受診者と受付、2つの視点で流れを整理し、申込画面の試作を AI も使って作りました。<br><br>**③ 受診される方の画面** — 年配の方が迷わないよう、問い合わせ先を「予約サイトのこと」と「病院・検査のこと」に分け、電話番号を大きくしました。生年月日は対象の年代から選べます。<br><br>**④ 受付の方の画面** — **その日にやることが先に見えるよう**、ダッシュボードの順番を組み直しました。<br><br>**⑤ お客様の声から直したこと** — 一つにまとめて見づらかった統計の CSV を、必要な表だけ選んで保存できる形に変えました。",
       tools: "Python, FastAPI, MySQL, JavaScript, Claude（試作・実装）",
-      troubleTitles: ["対象施設の特定", "保険証の確認方法を整理", "対象制度を先に判定する流れ", "会場の場所を地図で確認", "発表が「報告」になっていた", "CSVが一目で読めなかった"],
+      troubleTitles: ["対象施設の特定", "対象制度を先に判定する流れ", "発表が「報告」になっていた", "CSVが一目で読めなかった"],
       troubles: [
         "案件資料には「病院の予約システム」としか書かれておらず、グループ内のどの施設が対象なのかが不明確でした。グループを保健・医療・福祉に分けて施設ごとのサイトを調べたところ、人間ドックにはすでに Web 予約フォームがある一方、予防医療センター（健診部）だけはお問い合わせ窓口しかなく、案件資料の「郵便で受け付けてきた」という記述と一致したため、対象を特定できました。",
-        "案件資料の「保険証を確認する」が、番号の入力なのか、写真のアップロードなのか、電子的な確認なのかが分かりませんでした。調べてみると持参書類は健康保険証・マイナ保険証・資格確認書に分かれており、紙の保険証の経過措置が7月で終わるという報道もあったため、どの書類でも選べるように整理しました。",
         "健診は年齢だけで無料かどうかが決まるわけではなく、会社の定期健診・40〜74歳の特定健診・75歳以上の後期高齢者健診など、どの制度の対象者かが先に決まります。そのため、生年月日と加入している保険を先に受け取り、対象の制度を判定してからコースと費用を見せる流れが必要だと整理しました。",
-        "受診会場は名前だけでは場所が分からず、どこを選べばよいか迷ってしまう点が気になりました。そこで、会場を選ぶとその位置を地図で確認できるようにしました。緯度・経度が登録されていない会場でも住所から検索して表示されるため、会場が増えても運用が止まりません。",
-        "最終フィードバックで「この発表の目的は何か」と指摘されました。以前に指摘された点を直した内容を技術的に説明すればよいと考えていましたが、お客様の立場で聞いていた担当者の方は「お客様として<wbr>聞くべきか、<wbr>先輩エンジニアとして<wbr>聞くべきか」戸惑われたそうです。IT 用語や実装の話で説明していて、発表ではなく報告になっていました。最終発表は、利用者の立場で理解・納得できるよう、シナリオと大きな流れを中心に直すことにしました。",
+        "最終フィードバックで「この発表の目的は何か」と指摘されました。以前に指摘された点を直した内容を技術的に説明すればよいと考えていましたが、お客様の立場で聞いていた担当者の方は「お客様として聞くべきか、先輩エンジニアとして聞くべきか」戸惑われたそうです。IT 用語や実装の話で説明していて、発表ではなく報告になっていました。最終発表は、利用者の立場で理解・納得できるよう、シナリオと大きな流れを中心に直すことにしました。",
         "統計を日別・週別・月別に出して CSV で保存する形にしましたが、CSV はタブが分かれないため、データが下へ長く続くだけになっていました。見づらく、一目で分からないという点を考えられていませんでした。自分たちではなくお客様の立場で一目で理解できることが大事で、そう見えるようにデータを整えるのが私たちの役目だと感じました。"
       ]
     },
@@ -2936,12 +2935,10 @@ const projectDatabase = {
       reason: "연간 약 2만 명분의 건강검진 예약을 우편과 수작업으로 받고 있는 일본 의료법인을 위한 시스템입니다. 40~74세 수검자와 검진센터의 접수 담당자가 씁니다. 나이 드신 분도 헤매지 않고 예약하고, 접수 담당자가 관리하기 쉬운 것을 목표로 했습니다.",
       role: "3인 팀에서 사전 조사·기획·시제품과, 이용자 화면·관리자 화면을 담당했습니다.<br><br>**① 사전 조사** — 자료에 적혀 있지 않던 대상 시설을 조사해 특정하고, 일본의 검진 제도와 비슷한 예약 사이트도 조사했습니다.<br><br>**② 기획과 시제품** — 수검자와 접수, 두 시점으로 흐름을 정리하고 신청 화면 시제품을 AI도 써서 만들었습니다.<br><br>**③ 수검자 화면** — 나이 드신 분이 헤매지 않도록 문의처를 「예약 사이트에 관한 것」과 「병원·검사에 관한 것」으로 나누고 전화번호를 크게 했습니다. 생년월일은 대상 연령대에서 고를 수 있습니다.<br><br>**④ 접수 담당자 화면** — **그날 할 일이 먼저 보이도록** 대시보드 순서를 다시 짰습니다.<br><br>**⑤ 고객의 목소리로 고친 것** — 하나로 뭉쳐 보기 불편했던 통계 CSV를, 필요한 표만 골라 저장할 수 있게 바꿨습니다.",
       tools: "Python, FastAPI, MySQL, JavaScript, Claude (시제품·구현)",
-      troubleTitles: ["대상 시설 특정", "보험증 확인 방법 정리", "대상 제도를 먼저 판정하는 흐름", "회장 위치를 지도로 확인", "발표가 「보고」가 되어 있었음", "CSV가 한눈에 읽히지 않았음"],
+      troubleTitles: ["대상 시설 특정", "대상 제도를 먼저 판정하는 흐름", "발표가 「보고」가 되어 있었음", "CSV가 한눈에 읽히지 않았음"],
       troubles: [
         "안건서에는 「병원 예약 시스템」이라고만 적혀 있어, 그룹 내 어느 시설이 대상인지 분명하지 않았습니다. 그룹을 보건·의료·복지로 나눠 시설별 사이트를 조사해 보니, 인간도크에는 이미 웹 예약 폼이 있는 반면 예방의료센터(건진부)만 문의 창구뿐이었고, 안건서의 「우편으로 접수해 왔다」는 서술과 일치해 대상을 특정할 수 있었습니다.",
-        "안건서의 「보험증을 확인한다」가 번호 입력인지, 사진 업로드인지, 전자적 확인인지 알 수 없었습니다. 조사해 보니 지참 서류가 건강보험증·마이나 보험증·자격확인서로 나뉘고, 종이 보험증의 경과조치가 7월에 끝난다는 보도도 있어, 어떤 서류든 고를 수 있게 정리했습니다.",
         "건강검진은 나이만으로 무료 여부가 갈리지 않고, 회사 정기검진·40~74세 특정건진·75세 이상 후기고령자건진처럼 어느 제도의 대상자인지가 먼저 정해집니다. 그래서 생년월일과 가입한 보험을 먼저 받아 대상 제도를 판정한 뒤 코스와 비용을 보여주는 흐름이 필요하다고 정리했습니다.",
-        "검진 회장은 이름만으로는 어디인지 알 수 없어, 어느 곳을 골라야 할지 망설여지는 점이 마음에 걸렸습니다. 그래서 회장을 고르면 그 위치를 지도로 확인할 수 있게 했습니다. 위도·경도가 등록되지 않은 회장도 주소로 검색해 표시되므로, 회장이 늘어나도 운영이 멈추지 않습니다.",
         "최종 피드백에서 「이 발표의 목적은 무엇인가」를 지적받았습니다. 이전에 지적받은 부분을 고친 내용을 기술적으로 설명하면 된다고 생각했는데, 고객사 입장에서 듣던 담당자님은 「고객으로 들어야 하나, 선배 엔지니어로 들어야 하나」 혼란스러웠다고 하셨습니다. IT 용어와 구현 이야기로 설명해서, 발표가 아니라 보고를 하고 있었던 것입니다. 최종 발표는 이용자 입장에서 이해되고 납득되도록, 시나리오와 큰 흐름 위주로 고치기로 했습니다.",
         "통계를 일별·주별·월별로 뽑아 CSV로 저장하게 했는데, CSV는 탭이 나뉘지 않아 데이터가 아래로 길게만 쌓였습니다. 보기 불편하고 한눈에 들어오지 않는다는 점을 생각하지 못했습니다. 우리 입장이 아니라 고객 입장에서 한 번에 이해되어야 하고, 그렇게 보이도록 데이터를 정리하는 것이 우리의 몫이라고 느꼈습니다."
       ]
@@ -4084,11 +4081,11 @@ function renderProject(projectId) {
   // 타이틀 및 기한 갱신 (제목에서 기한 제외 및 4개 항목 테이블 전용 노출)
   if (currentLanguage === 'ja') {
     document.getElementById('project-title-el').innerHTML = `
-      ${escapeHTML(data.title)}をご紹介します
+      ${titleHtml(data.title)}をご紹介します
     `;
   } else {
     document.getElementById('project-title-el').innerHTML = `
-      ${escapeHTML(data.title)}${koObjectParticle(data.title)} 소개합니다
+      ${titleHtml(data.title, koObjectParticle(data.title))} 소개합니다
     `;
   }
 
@@ -4121,11 +4118,11 @@ function renderProject(projectId) {
     if (db.showLinkRow && db.githubUrl) rows.push(['GitHub', db.githubUrl]);
     // 데모용 테스트 계정은 로그인 화면이 아니라 여기(포트폴리오)에만 적어 둔다
     if (db.testAccount) rows.push([currentLanguage === 'ja' ? 'テスト用アカウント' : '테스트 계정', null,
-      `<code>${escapeHTML(db.testAccount.id)}</code> / <code>${escapeHTML(db.testAccount.pw)}</code> <small>${currentLanguage === 'ja' ? '（デモ用・閲覧専用にお使いください）' : '(데모용 · 둘러보기 전용)'}</small>`]);
+      `<span class="nb"><code>${escapeHTML(db.testAccount.id)}</code> / <code>${escapeHTML(db.testAccount.pw)}</code></span><small>${currentLanguage === 'ja' ? '（デモ用・閲覧専用にお使いください）' : '(데모용 · 둘러보기 전용)'}</small>`]);
     linkRow.style.display = rows.length ? '' : 'none';
     linkEl.innerHTML = rows.map(([k, u, html]) => html
       ? `<span class="link-k">${k}</span><span class="link-v">${html}</span>`
-      : `<span class="link-k">${k}</span><a href="${escapeHTML(u)}" target="_blank" rel="noopener">${escapeHTML(u.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>`).join('<br>');
+      : `<span class="link-k">${k}</span><a href="${escapeHTML(u)}" target="_blank" rel="noopener">${escapeHTML(u.replace(/^https?:\/\//, '').replace(/\/$/, '')).replace(/([/-])(?=\w)/g, '$1<wbr>')}</a>`).join('<br>');
   }
 
   // 안건 구분 배지 — 개인/팀, 자체 기획인지 실제 클라이언트 안건인지 한눈에
@@ -4290,6 +4287,14 @@ function showMediaSlide() {
         const box = document.createElement('div');
         box.className = 'media-tall'; box.tabIndex = 0;
         box.appendChild(img); viewport.appendChild(box);
+        // 아래가 더 있을 때만 「스크롤」 표시를 띄우고, 움직이면 지운다
+        const hint = document.createElement('span');
+        hint.className = 'media-scroll-hint'; hint.setAttribute('aria-hidden', 'true');
+        hint.textContent = currentLanguage === 'ja' ? '↓ スクロール' : '↓ 스크롤';
+        hint.hidden = true; viewport.appendChild(hint);
+        const check = () => { hint.hidden = box.scrollTop > 8 || box.scrollHeight <= box.clientHeight + 8; };
+        img.addEventListener('load', check); box.addEventListener('scroll', check, { passive: true });
+        if (img.complete) requestAnimationFrame(check);
       } else {
         viewport.appendChild(img);
       }
