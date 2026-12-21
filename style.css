@@ -3801,3 +3801,27 @@ details.lg-ai > .lg-ai-body { padding: 4px 14px 12px; border-top: 1px dashed #D4
 .pltl .tsdetail .pl-lead { margin: 12px 0 0; }
 .pltl-list .tsdsec { margin-top: 18px; }
 .tsf.pltl-all { margin-left: auto; }
+
+/* 프로젝트 미리보기: 사진 설명 · 전체 화면 캡처 스크롤 · 만드는 방식 안내 */
+.media-cap { margin: 0; min-height: 2.9em; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: .82rem; line-height: 1.45; font-weight: 700; color: var(--dark-color); }
+.media-cap[hidden] { display: none; }
+.project-left { container-type: inline-size; }
+.project-left .project-media-box.has-cap { flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 10px; min-height: 0; padding: 16px; }
+.project-left .has-cap .project-media-viewport { height: auto; min-height: 0; aspect-ratio: 16 / 11; }
+.has-cap .project-media-viewport img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+/* 넘기기 단추는 사진 한가운데 높이에 (사진 칸이 16:11 이라 폭에서 계산된다) */
+.has-cap .media-nav-btn { top: calc(16px + (100cqi - 32px) * 11 / 32); }
+.has-cap .media-cap { order: 1; }
+.has-cap .media-client-note { order: 3; }
+.has-cap .media-dots { order: 2; position: static; transform: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.media-dot.thumb { width: 100%; height: auto; aspect-ratio: 16 / 10; padding: 0; border: 2px solid #C6D2E3; border-radius: 6px; overflow: hidden; background: #fff; opacity: .72; transform: none; }
+.media-dot.thumb::after { content: none; }
+.media-dot.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.media-dot.thumb:hover { opacity: 1; }
+.media-dot.thumb.active { border-color: var(--dark-color); opacity: 1; box-shadow: 2px 2px 0 var(--dark-color); background: #fff; }
+.has-cap .media-client-note { position: static; border-radius: 6px; }
+.media-tall { width: 100%; height: 100%; overflow-y: auto; border: var(--border-style); border-radius: var(--radius-sm); background: #fff; }
+.project-media-viewport .media-tall img { width: 100%; height: auto; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+.project-how { margin: 0 0 14px; padding: 10px 14px; background: var(--white); border-left: 4px solid var(--blue-strong); border-radius: 4px; font-size: .84rem; line-height: 1.7; color: #334155; }
+.project-how b { margin-right: 8px; color: var(--dark-color); }

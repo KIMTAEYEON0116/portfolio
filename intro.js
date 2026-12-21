@@ -42,14 +42,15 @@
 
   // 사이트에 이미 공개된 각 프로젝트의 첫 화면
   const SHOTS = {
-    hospital:  { src: './project_images/hosp_01_top_user.png', ja: '健康診断予約システム（BtoB 実案件）', ko: '건강검진 예약 시스템 (B2B 실제 안건)', en: 'HOSPITAL' },
-    gakong:    { src: './project_images/gakong_01_top.webp',   ja: '架空読書会',                     ko: '가공독서회',                       en: 'BOOK CLUB' },
-    typing:    { src: './project_images/typing_01_top.webp',   ja: 'タイピング練習プラットフォーム',     ko: '타이핑 연습 플랫폼',                en: 'ENTERPING' },
+    hospital:  { src: './project_images/hosp_v3_01_top.webp', ja: '健康診断予約システム（企業案件）', ko: '건강검진 예약 시스템 (기업 안건)', en: 'HOSPITAL' },
+    golf:      { src: './project_images/golf_01_top.webp',        ja: '北海道ゴルフツアー予約サイト（企業案件）', ko: '홋카이도 골프 투어 예약 사이트 (기업 안건)', en: 'GOLF TOUR' },
+    gakong:    { src: './project_images/gakong_v3_01_top.webp',   ja: '架空読書会',                     ko: '가공독서회',                       en: 'BOOK CLUB' },
+    typing:    { src: './project_images/typing_v3_01_top.webp',   ja: 'タイピング練習プラットフォーム',     ko: '타이핑 연습 플랫폼',                en: 'ENTERPING' },
     portfolio: { src: './project_images/pf_01_home.png',       ja: 'このポートフォリオサイト',          ko: '이 포트폴리오 사이트',               en: 'PORTFOLIO' },
   };
 
   const ROUTES = [
-    { re: /ゴルフ|golf|골프|2件目|二件目|두 ?번째|2번째/i, hash: '#/project/golf/overview', first: null,
+    { re: /ゴルフ|golf|골프|2件目|二件目|두 ?번째|2번째/i, hash: '#/project/golf/overview', first: 'golf',
       ja: '2件目の実案件「ゴルフ予約サービス」へ\nご案内します！', ko: '두 번째 실제 안건 「골프 예약 서비스」로\n안내할게요!' },
     { re: /病院|健診|健康診断|BtoB|B2B|実案件|案件|병원|건강검진|검진|안건/i, hash: '#/project/hospital/overview', first: 'hospital',
       ja: '実案件の「健康診断予約システム（BtoB）」へ\nご案内します！', ko: '실제 안건 「건강검진 예약 시스템(B2B)」으로\n안내할게요!' },
@@ -179,7 +180,7 @@
 
   // 프로젝트 첫 화면을 차례로 (고른 프로젝트를 맨 끝에 — 그 캡처가 커지며 실제 화면으로 이어진다)
   async function montage(first) {
-    const order = ['hospital', 'gakong', 'typing', 'portfolio'];
+    const order = ['hospital', 'golf', 'gakong', 'typing', 'portfolio'];
     if (first) { order.splice(order.indexOf(first), 1); order.push(first); }
     const frame = $('it-frame'), cap = $('it-cap'), dots = $('it-dots');
     frame.innerHTML = order.map(k => `<img src="${SHOTS[k].src}" alt="">`).join('');
@@ -192,7 +193,7 @@
       imgs.forEach((im, j) => im.classList.toggle('on', j === i));
       ds.forEach((d, j) => d.classList.toggle('on', j <= i));
       cap.innerHTML = `${SHOTS[order[i]][lang()]}<small>${SHOTS[order[i]].en}</small>`;
-      await wait(i === order.length - 1 ? 1000 : 520);
+      await wait(i === order.length - 1 ? 1000 : 430);
     }
   }
 
