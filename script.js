@@ -3199,22 +3199,15 @@ function buildRoleHtml(role) {
   const steps = parts.filter(Boolean);
   if (!steps.length) return inlineCode(role);          // 번호가 없는 글은 그대로
 
+  // 접지 않고 카드로 나란히 놓는다 (전체 폭을 쓰므로 펼쳐 두어도 길지 않다)
   const rows = steps.map(p => {
     const m = p.match(/^\*\*(.+?)\*\*\s*(?:—|-)?\s*([\s\S]*)$/);
     const head = m ? m[1] : p;
     const body = m ? m[2].trim() : '';
-    return `<li class="role-step">
-      <button type="button" class="role-step-h">
-        <span>${inlineCode(head)}</span>${body ? '<i>▾</i>' : ''}
-      </button>
-      ${body ? `<div class="role-step-b">${inlineCode(body)}</div>` : ''}
-    </li>`;
+    return `<li class="role-card"><b>${inlineCode(head)}</b>${body ? `<span>${inlineCode(body)}</span>` : ''}</li>`;
   }).join('');
-
-  const all = currentLanguage === 'ja' ? 'すべて開く' : '모두 펼치기';
   return `<p class="role-intro">${inlineCode(intro)}</p>
-    <ol class="role-steps">${rows}</ol>
-    <button type="button" class="role-all">${all} ▾</button>`;
+    <ul class="role-cards">${rows}</ul>`;
 }
 
 function bindRoleSteps(root) {
